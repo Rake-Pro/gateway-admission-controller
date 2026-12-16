@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build (vendored modules, tests run as part of the image build)
-FROM golang:1.27.5-alpine AS build
+FROM golang:1.27.5-alpine@sha256:e721a25341dede69b3663852da9a94e5e0fba7441ec4408b562b50aff5a41523 AS build
 
 ARG TAG
 
@@ -10,7 +10,7 @@ RUN CGO_ENABLED=0 go build -mod=vendor -trimpath -ldflags "-s -w" -o /out/app ./
 RUN CGO_ENABLED=0 go test -mod=vendor ./...
 
 # Runtime
-FROM alpine:3.25.0
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # Pull distro security fixes newer than the tagged base.
 RUN apk upgrade --no-cache
